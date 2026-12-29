@@ -4,6 +4,8 @@
 
 [Read the preprint](paired-sudler-clt.pdf) · [LaTeX source](paired-sudler-clt.tex)
 
+[Zenodo record](https://zenodo.org/records/25769393) · Version DOI (v1.0.0): [10.5281/zenodo.25769393](https://doi.org/10.5281/zenodo.25769393) · Concept DOI (all versions): [10.5281/zenodo.25769392](https://doi.org/10.5281/zenodo.25769392)
+
 ## Result
 
 Fix an integer $m \ge 1$ and let $\alpha = [0; \overline{m,2}]$, with convergent denominators $q_i$. Define the Sudler products and the convolution of their reciprocals by
@@ -87,8 +89,9 @@ Use [CITATION.cff](CITATION.cff) or [CITATION.bib](CITATION.bib):
   title = {{A temporal central limit theorem for paired reciprocal Sudler products}},
   year = {2026},
   month = dec,
-  note = {Preprint, version 1.0.0, 2026-12-29. License: CC-BY-4.0},
-  url = {https://github.com/gabrielguimaraessani/paired-sudler-clt/tree/v1.0.0}
+  note = {Preprint, version 1.0.0, 2026-12-29. License: CC-BY-4.0. Concept DOI (all versions): 10.5281/zenodo.25769392. Zenodo record: https://zenodo.org/records/25769393},
+  doi = {10.5281/zenodo.25769393},
+  url = {https://doi.org/10.5281/zenodo.25769393}
 }
 ```
 

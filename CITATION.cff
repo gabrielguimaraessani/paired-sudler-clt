@@ -11,6 +11,17 @@ date-released: 2026-12-29
 license: "CC-BY-4.0"
 repository-code: "https://github.com/gabrielguimaraessani/paired-sudler-clt"
 url: "https://github.com/gabrielguimaraessani/paired-sudler-clt"
+doi: "10.5281/zenodo.25769393"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25769393"
+    description: "Version DOI for release v1.0.0 on Zenodo"
+  - type: url
+    value: "https://zenodo.org/records/25769393"
+    description: "Zenodo record for release v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25769392"
+    description: "Concept DOI representing all versions on Zenodo"
 abstract: "Let P_j be the Sudler product for alpha = [0; (m,2) repeated] with fixed m >= 1. For N chosen uniformly below an even-index convergent denominator q_(2h), we study the logarithm of the convolution of the reciprocal products. We obtain linear mean and variance with positive slopes and a normal limit with Kolmogorov error O_(m,epsilon)(h^(-1/4+epsilon)). The proof controls the error introduced by cutting a digit word, uniformly in the cut location in every fixed moment. Long runs of zero digits yield a linear lower bound on the variance. The same constants apply to the top-harmonic recovery gain from a real noise box when N is restricted to positive even values."
 keywords:
   - "Sudler products"
@@ -29,8 +40,9 @@ preferred-citation:
       orcid: "https://orcid.org/0000-0001-6289-2233"
   version: "1.0.0"
   license: "CC-BY-4.0"
-  url: "https://github.com/gabrielguimaraessani/paired-sudler-clt/tree/v1.0.0"
-  notes: "Mathematics preprint, version 1.0.0, 2026-12-29. License CC-BY-4.0."
+  url: "https://doi.org/10.5281/zenodo.25769393"
+  doi: "10.5281/zenodo.25769393"
+  notes: "Mathematics preprint, version 1.0.0, 2026-12-29. License CC-BY-4.0. Zenodo record: https://zenodo.org/records/25769393. Version DOI (v1.0.0): 10.5281/zenodo.25769393. Concept DOI (all versions): 10.5281/zenodo.25769392."
 references:
   - type: "unpublished"
     title: "Arithmetic Sampling and Noise Amplification along Quadratic Irrational Orbits"
