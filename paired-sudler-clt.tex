@@ -1,0 +1,76 @@
+\def\runningtitle{Paired reciprocal Sudler products}
+\def\longtitle{A temporal central limit theorem for paired reciprocal Sudler products}
+\input{layout}
+\begin{document}\color{ink}
+\front{DYNAMICAL SYSTEMS\quad / \quad PREPRINT}
+{A temporal central limit theorem for\\paired reciprocal Sudler products}
+
+{\small\textbf{\sffamily\color{sea}Abstract.}
+Let $P_j$ be the Sudler product for $\alpha=[0;\overline{m,2}]$
+with fixed $m\ge1$. For $N$ chosen uniformly below an even-index
+convergent denominator $q_{2h}$, we study the logarithm of the
+convolution of the reciprocal products. We obtain linear mean and
+variance with positive slopes and a normal limit with Kolmogorov error
+$O_{m,\varepsilon}(h^{-1/4+\varepsilon})$. The proof controls the
+error introduced by cutting a digit word, uniformly in the cut
+location in every fixed moment. Long runs of zero digits yield a
+linear lower bound on the variance. The same constants apply to
+the top-harmonic recovery gain from a real noise box when $N$ is
+restricted to positive even values.\par}
+\medskip
+{\color{rulecol}\hrule height 0.8pt}
+\medskip
+The statistic of interest is
+\[
+ \log\left(\sum_{j=0}^N (P_j P_{N-j})^{-1}\right).
+\]
+Its value depends on all ways to write a common index as a sum.
+The decomposition of a single product into digit blocks
+\cite{ab} controls each factor. The sum constraint still couples
+the two words. Our main arithmetic step replaces this constraint by
+a bounded collection of independent shifted sums for an upper bound
+and an injective construction for a lower bound.
+The probability argument then separates the contributions at different
+scales. The arithmetic input and the condition excluding zero variance
+are proved or stated with their precise source below.
+
+The preceding study of arithmetic sampling \cite{arithmetic} treats the same
+period-two family and establishes a Gaussian limit for the top-harmonic
+recovery gain when $m$ grows together with $h$, under the condition
+$\sqrt h\log(2m)=o(m)$. Here, by contrast, each integer $m\ge1$ is fixed
+and only the time horizon $h$ tends to infinity.
+
+\paragraph{Recovery model.}
+For even $N>0$, let $T$ be any real trigonometric polynomial of degree
+at most $d=N/2$ with known $T(0)=0$. Given the $N$ values
+$T(2\pi j\alpha)+e_j$, $1\le j\le N$, with real $|e_j|\le1$,
+estimate $C$ in the harmonic $\Re(Ce^{id\theta})$. The infimum over all
+estimators of the worst absolute error in $C$ is denoted by $B_N$.
+\begin{center}
+\includegraphics[width=\linewidth]{period.pdf}
+\captionof{figure}{Finite samples of the log convolution for four fixed periods.
+The right panel shows empirical minus fitted Gaussian distribution functions
+in percentage points at the largest available range for each $m$.
+All computations here are numerical. The theorem concerns asymptotic
+centering and scaling.}
+\end{center}
+\clearpage
+\input{temporal}
+
+\paragraph{Availability.}
+The manuscript source, figure, verification programs and reference data
+are available at
+\url{https://github.com/gabrielguimaraessani/paired-sudler-clt}.
+
+\paragraph{AI assistance.}
+Generative AI assisted with mathematical derivations, exposition,
+code generation and checks.
+
+\paragraph{License.}
+Copyright \copyright{} 2026 Gabriel Magalh\~aes Nunes Guimar\~aes.
+This work is licensed under the Creative Commons Attribution 4.0
+International License
+(\href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}).
+
+\input{references}
+\end{document}

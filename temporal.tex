@@ -1,0 +1,541 @@
+\section{A nondegenerate temporal limit for paired products}\label{sec:temporal}
+
+Fix $m\ge1$ and $\alpha=[0;\overline{m,2}]$. Write $p_i/q_i$ for the
+convergents, $q_{-1}=0$, $q_0=1$. Here a time step is a \emph{pair}
+of continued fraction digits. Set
+\[
+ P_j=\prod_{\ell=1}^j 2|\sin\pi\ell\alpha|,\quad
+ w_j=P_j^{-1},\quad P_0=1,\quad
+ W_N=\sum_{j=0}^N w_jw_{N-j},\quad F(N)=\log W_N .
+\]
+For positive even $N$, let $B_N$ be the minimax error of the real
+anchored top-harmonic problem with $N$ noisy readings and degree $N/2$.
+Interpolation with the unit real noise box gives
+\[
+ B_N=2\max_\theta\sum_{j=1}^Nw_j w_{N-j}
+               |\cos(\pi j\alpha-\theta)|,\qquad
+ (2/\pi)W_N\le B_N\le 2W_N .
+\]
+Indeed interpolate $z^{N/2}T$ at $z_j=e^{2\pi i j\alpha}$ including
+the noiseless anchor. The top coefficient weights have moduli
+$2w_jw_{N-j}$ and arguments $\pi j\alpha$ modulo $\pi$ up to
+a common rotation by the sine difference formula. Project onto each
+line and choose signs. Interpolation is minimax by opposite signals
+at zero data. The lower comparison follows by averaging the direction
+and using equal endpoint weights.
+
+\begin{theorem}\label{thm:pairedCLT}
+Let $N$ be uniform on the positive even integers below $q_{2h}$.
+There exist $\mu_m>0$ and $\sigma_m^2>0$ such that
+\[
+ \begin{split}
+ \mathbb E\log B_N&=\mu_m h+O_m(1),\\
+ \operatorname{Var}(\log B_N)&=\sigma_m^2h+O_m(\sqrt h),\\
+ \frac{\log B_N-\mu_m h}{\sigma_m\sqrt h}
+      &\ \Longrightarrow\ \mathcal N(0,1)\qquad(h\to\infty).
+ \end{split}
+\]
+The same constants work for $F(N)$ on this sample or on all integers
+in $[0,q_{2h})$. In the notation of \cite[Theorem 1]{ab},
+$2\theta\le\mu_m\le4\theta$, where
+$\theta=K_1-\tfrac32\chi$ and
+$\chi=\tfrac12\log(m+1+\sqrt{m(m+2)})$.
+\end{theorem}
+
+Individual Sudler products and their temporal distributions are studied
+in \cite{borda}. The logarithm of a convolution requires controlling
+all decompositions of an integer at once. We do this by splitting the
+digits at an arbitrary level. The error of the split has bounded
+moments under uniform sampling. A separate argument using a prescribed
+run of zeros rules out a degenerate limit. All constants below may
+depend on $m$, and moment bounds may also depend on the moment order.
+
+\subsection{Short shifts and near returns}
+We give details of the estimates needed below. Write $\|x\|$ for
+distance to the nearest integer. Bounded partial quotients give
+$\|j\alpha\|\gg1/j$ for $j>0$.
+For $s\le H$ one has
+\[
+ \left|\sum_{j=1}^s\cot(\pi j\alpha)\right|\ll H.
+\]
+To see this choose a convergent denominator $Q$ between $2H$ and
+$C_m H$ and write $p$ for its numerator. Replacing $\alpha$ by $p/Q$
+costs $O(Q)$ in the sum. The term at grid distance $l/Q$ moves by
+at most $1/(2Q)$ in turns, hence changes by $O(Q/l^2)$, with at most
+two terms per distance. Pairing residues $l,-l$ leaves the difference
+of two interval indicators on the rotation by $p^{-1}/Q$ modulo one,
+one for each sign of the residue, with cutoff $s/Q$.
+This rotation is up to sign $q_{i-1}/q_i$ for $Q=q_i$, with bounded
+reversed digits. The difference has partial sums $O(\log(2L))$ up to
+$L<Q$. Indeed at any denominator length its translates have bounded
+discrepancy in counts, by comparison with a translated uniform grid,
+and greedy expansion uses $O(\log(2L))$ such blocks. Summation by parts
+with the cotangent weights $O(Q/l)$, of successive differences
+$O(Q/l^2)$ on the first half, proves the claim.
+
+Consequently, for $|z|\le C/H$, $s\le H$, if
+$\|j\alpha+z\|\ge c/H$ for $1\le j\le s$, then
+\begin{equation}\label{eq:shortprod}
+ \prod_{j=1}^s 2|\sin\pi(j\alpha+z)|\asymp_{c,C} P_s .
+\end{equation}
+The points within $2C/H$ of zero are bounded in number by spacing
+and have bounded log ratios. Elsewhere expand the log to first order.
+The cotangent estimate controls the linear sum, including removal of
+the exceptional points. The quadratic remainder is bounded by
+$O(H^{-2}\sum_{j\le s}\|j\alpha\|^{-2})=O(1)$ by spacing.
+
+For $q=q_i$, all real $x$ and $d(x)=\min_{1\le j\le q}\|x+j\alpha\|$,
+\begin{equation}\label{eq:qblock}
+ \prod_{j=1}^q2|\sin\pi(x+j\alpha)|\asymp qd(x).
+\end{equation}
+Indeed the nearest point, with index $r$, is at distance $O(1/q)$
+by grid comparison. All other distances are $\gg1/q$ by spacing and
+nearest choice. Applying \eqref{eq:shortprod} in both directions
+about $r$ gives $P_{r-1}P_{q-r}\asymp q$ for the other factors,
+by rational reflection and \cite[Proposition 3 and reflection before (17)]{ab}.
+The zero case is immediate. In particular adding a denominator to
+any index reduces its weight $w$ by at most a constant factor.
+
+\begin{lemma}[Local translations]\label{lem:local}
+For every fixed real $p\ge1$, every $H\ge q=q_i$,
+\[
+ \sum_{0\le N\le H-q}|F(N+q)-F(N)|^p\ll_p H .
+\]
+\end{lemma}
+\begin{proof}
+For $N\ge q$ put $D_N=q\min\{\|v\alpha\|:1\le v\le H,\ |v-N|\le q\}$.
+Adding $q$ to the first index in every term gives $W_{N+q}\gg W_N$.
+For $j+l=N+q$ call $j$ eligible if $j\ge q$, and set
+$d_j=q\min_{0\le r<q}\|(j-r)\alpha\|$ on eligible indices.
+If just $j$ is eligible then $d_j\ge D_N$. If both are eligible,
+$d_j+d_l\ge D_N$ by adding the two minimizing indices, whose sum is
+positive and within $q$ of $N$. Subtract $q$ on an eligible side with
+$d\ge D_N/2$. Equation~\eqref{eq:qblock} bounds the original summand
+by $O(1/D_N)$ times its image. There are at most two preimages.
+Thus the increment is bounded in absolute value by $C+\log^+(1/D_N)$.
+The number of $N$ with $D_N\le u$ is $O(Hu)$ for $0<u<1$.
+Spacing gives no candidate when $u/q<c/H$, and otherwise $O(Hu/q)$
+candidates, each covering at most $2q+1$ indices. This proves all
+fixed moment bounds on this range.
+
+For $1\le N<q_i$ let $s$ be largest with $q_s\le N$.
+Expand the first child of $q_i=a_iq_{i-1}+q_{i-2}$ recursively until
+it has length $q_s$, retaining the other children in order and omitting
+zero lengths. There are $O(1+i-s)$ increments, each no longer than
+the current index and at least $q_s/(1+\max a_j)$.
+The preceding pointwise estimate with $H=2q_i$ and bad approximability
+bounds each by $O(1+i-s)$. The number of starting points in this
+group is $O(q_i2^{-(i-s)/2})$. Sum the resulting powers. At zero
+use one unit step followed by the remaining pieces of this expansion
+down to unit length, for a cost $O((1+i)^2)$ before taking powers.
+\end{proof}
+
+In particular at an input with point masses $\le C/Q$ supported in
+$[0,CQ]$, any fixed bounded number of denominator shifts of size
+$O(Q)$ changes $F$ by $O_{L^p}(1)$ on the event of a nonnegative
+endpoint. Put the positive shifts first and use a larger fixed
+multiple of $Q$ for the lemma. The assertion also holds for a uniformly bounded number of
+possible shifts, even if selected using the input.
+
+\begin{lemma}[A return estimate]\label{lem:zero}
+For fixed bounded integers $u,v,i$ and $Q=q_{2b}$, $Q'=q_{2b-1}$,
+if $R+i\ge0$ with $R=uQ+vQ'$, then
+\[
+ W_{R+i}\ll 1+b .
+\]
+\end{lemma}
+\begin{proof}
+The case $u=v=0$ is immediate. Otherwise for large $b$ with a
+nonnegative endpoint, $R\asymp Q$ and $\|R\alpha\|\ll1/Q$.
+Indeed $Q'/Q$ converges to an irrational number. Also $P_R\asymp1$.
+To see this, write $(Q,Q')^t=M^L(q_{2b-2L},q_{2b-2L-1})^t$, where
+$M=\left(\begin{smallmatrix}2m+1&2\\m&1\end{smallmatrix}\right)$.
+The row $(u,v)M^L$ has positive entries for a sufficiently large
+fixed $L$, since its pairing with the positive right Perron vector
+is positive. Each of the resulting bounded number of consecutive
+denominator blocks has length comparable to $Q$, and its product
+is comparable to one by \eqref{eq:qblock} and bad approximability.
+Thus $P_{R-1}\asymp Q$.
+
+For $1\le j\le R$, reflect the last $j-1$ factors of $P_{R-1}$
+around $R$ and apply \eqref{eq:shortprod} to obtain
+$P_{R-1}/P_{R-j}\asymp P_{j-1}$. For $i\ge0$ the corresponding
+summand $w_{j+i}w_{R-j}$ is at most
+\[
+ \frac{C_i}{Q}\prod_{\ell=0}^i\|(j+\ell)\alpha\|^{-1}.
+\]
+At most one factor can be large because the offsets are fixed.
+Spacing bounds the sum by $O(1+\log Q)$. The remaining bounded
+number of endpoint terms are $O(1)$ since $P_{R+l}\asymp1$ for
+fixed $l\ge0$. For $i<0$ use $W_{n+1}\ge W_n/2$.
+\end{proof}
+
+\subsection{Cutting a convolution in two}
+The canonical Ostrowski digits are $0\le b_i\le a_{i+1}$ with
+$b_0<m$ and $b_{i-1}=0$ whenever $b_i=a_{i+1}$ for $i\ge1$.
+Words of $2h$ digits, starting at the low end, encode $[0,q_{2h})$
+bijectively by $\sum_i b_iq_i$. This follows inductively by separating
+the last digit into the full blocks and the one short block.
+For internal subwords allow $b_0=m$ and then decrease it by one
+when evaluating the word. Write $[x]$ for this evaluation. This
+modification produces a canonical word with at most two preimages.
+Group the digits in pairs from now on.
+
+For an integer $J$ with canonical digits $b_i$, put
+\[
+ \pi(J)=\sum_i b_i p_i=\alpha J+O(1),\qquad
+ H_a(J)=\sum_i b_iq_{2a+i}=QJ+Q'\pi(J),
+ \qquad Q=q_{2a},\quad Q'=q_{2a-1}.
+\]
+The error is bounded by summing the geometric convergent errors.
+The last identity follows by periodicity and the continuant recursion.
+For any concatenation $xy$ of lengths $a,b\ge1$ in pairs,
+\[
+ [xy]=L+H_a(n)+eQ,\qquad L=[x],\ n=[y],\quad
+ e=\mathbf1_{\{y\text{ starts with digit }m\}} .
+\]
+
+We use the following consequence of the single-product estimates:
+\begin{equation}\label{eq:wordproduct}
+ w_{[xy]}\asymp w_L w_n .
+\end{equation}
+Here are details on its scope. Aistleitner and Borda
+\cite[Lemmas 2--3, proof of Lemma 4 and (33)--(34)]{ab} replace a canonical
+product, within constant factors uniformly in the word, by the product
+of positive limiting block functions above a fixed index $k_0$.
+The finitely many earlier digit factors are uniformly bounded above
+and below. The logarithms of the limiting functions are Lipschitz
+on the compact intervals for admissible shifts. Removing the tail
+starting at $2a$ changes the log factors at each $i<2a$ above
+$k_0$ by $O(q_i|q_{2a}\alpha-p_{2a}|)$, summable to $O(1)$.
+On the upper part compare $2a+i$ with $i$ for $i\ge k_0$.
+The convergent errors scale exactly by $\lambda^{-a}$, where
+$\lambda>1$ is the Perron eigenvalue of $M$ above, and
+$q_{2a+i}\lambda^{-a}-q_i=O(\lambda^{-\lfloor i/2\rfloor})$
+by the two eigenvalues. Thus all scaled shifts, including the
+higher-digit tails, differ by $O(\lambda^{-2\lfloor i/2\rfloor})$.
+The period labels agree. The first $k_0$ digits of the upper part
+cost only bounded factors in either product, including the decrease
+of its first digit. That change cannot affect factors above it.
+These bounds give \eqref{eq:wordproduct} also for cuts near the ends.
+
+\begin{lemma}[Two-sided comparison]\label{lem:cut}
+There are fixed constants $C,D$ and an integer $c>0$ such that
+\[
+ \begin{aligned}
+ W_{[xy]}&\ge C^{-1} W_L W_{(n-c)_+},\\
+ W_{[xy]+i}&\le C_i
+ \sum_{|j|,|u|,|v|\le D_i} W_{n+j}W_{L+uQ+vQ'+i}
+ \qquad (i\text{ fixed}).
+ \end{aligned}
+\]
+Set $W_s=0$ at negative indices. For $i=0$ take $C_0=C,D_0=D$.
+\end{lemma}
+\begin{proof}
+Split both summands of $[xy]+i$ into canonical low and high
+digits at the same cut, padding by high zeros or allowing a longer
+high word if the shifted total crosses the original length. Write $X,Y$ for their low values,
+$J,K$ for the corrected high ones. From the representation of
+$H_a$ we have
+\[
+ (Q+\alpha Q')(J+K-n)=O_i(Q),
+\]
+since the low parts are smaller than $Q$. Thus $J+K=n+j$ with
+bounded $j$, and $\pi(J)+\pi(K)-\pi(n)$ is bounded too.
+The remaining equation is $X+Y=L+uQ+vQ'+i$ with bounded $u,v$.
+The correction bits give bounded multiplicity. Apply
+\eqref{eq:wordproduct} and relax the two sum constraints independently.
+
+Conversely choose all pairs $X+Y=L$, $J+K=(n-c)_+$.
+The words for $X+H_a(J)$ and $Y+H_a(K)$ are legal, since the
+canonical high first digits are strictly below $m$. Their sum
+falls short of $[xy]$ by
+\[
+ (n-J-K+e)Q+(\pi(n)-\pi(J)-\pi(K))Q'.
+\]
+Both coefficients are bounded and nonnegative if $c$ is chosen
+large enough using $\pi(J)=\alpha J+O(1)$ for $n\ge c$.
+For smaller $n$ both high parts are zero. Add the deficit to the
+first summand. Each denominator addition costs only a bounded
+factor by \eqref{eq:qblock}. The second summand recovers $K,Y$
+uniquely and hence the original pair. Now use \eqref{eq:wordproduct}.
+\end{proof}
+
+Write $f(x)=F([x])$ and set $f(\varnothing)=0$. For any law on
+words whose contiguous subwords of length $l$ have individual
+probabilities at most $C/q_{2l}$, the last lemma and the local
+translation bound yield
+\begin{equation}\label{eq:lpdefect}
+ \|f(xy)-f(x)-f(y)\|_{L^p}\le C_p
+\end{equation}
+uniformly in both lengths. Indeed take logs of the largest term
+in the upper sum, allowing a constant for its finite length.
+All shifts of $n$ use unit steps. The bounded set $n<c$ is harmless.
+For $L$ apply Lemma~\ref{lem:local} with $Q,Q'$ as shifts.
+The same estimate holds for $g(x)=\log P_{[x]}$ by
+\eqref{eq:wordproduct}, even pointwise. Both functions grow at most
+linearly in word length by the single-product bound and the number
+of summands in $W$.
+
+\subsection{A probability argument for the split estimate}
+The alphabet consists of digit pairs $(a,b)$ with $0\le a\le m$,
+$0\le b\le2$, and $b=2$ requiring $a=0$.
+A transition to $(c,d)$ is allowed unless $c=m$ and $b\ne0$.
+The adjacency matrix $T$ is primitive since $(0,0)$ connects all
+states in both directions. Its Perron root is $\lambda$, by counting
+the canonical words. Take the stationary Markov chain on this graph
+with transition probabilities $T_{ij}r_j/(\lambda r_i)$ for a positive
+right Perron vector $r$. Every legal word of length $l$ has mass
+comparable to $\lambda^{-l}\asymp 1/q_{2l}$. Uniform canonical words
+of fixed length are obtained by a bounded tilt at the two endpoints,
+including the initial requirement $a<m$.
+
+\paragraph{Boundary coupling.}
+We detail a useful consequence. Under either the stationary law or
+a law on length $n$ obtained by multiplying by fixed nonnegative
+endpoint weights and renormalizing, the values of $f$ (or $g$)
+can be coupled to differ by $O_{L^p}(1)$ for any fixed $p$.
+Only finitely many endpoint weights will be used, with nonzero
+normalization for the lengths considered. Perron convergence bounds
+the densities by a common constant. For the transition matrix $P$
+of the stationary chain, the right weight $v$ replaces a transition
+at site $i$ to site $i+1$ by
+\[
+ P_{jk}\frac{(P^{n-i-1}v)_k}{(P^{n-i}v)_j}.
+\]
+It differs from $P_{jk}$ by $O(\rho^{n-i})$ for some $\rho<1$,
+allowing a larger constant near the endpoint on the states visited.
+The rows of $P$ have a common positive entry at $(0,0)$.
+Successive maximal couplings therefore have mismatch probabilities
+$d_{i+1}\le(1-c)d_i+C\rho^{n-i}$ for $c>0$. Consequently the two
+words agree except within a random distance $L$ of the ends with
+$\Pr(L>l)\ll\rho_1^l$ for some $\rho_1<1$, by summing over the interior.
+For each deterministic trim of $l$ sites at either end,
+\eqref{eq:lpdefect} twice and linear growth bound the $L^{2p}$
+cost by $O_p(1+l)$, taking an empty middle if needed. Restricting
+to $L=l$ by H\"older and summing proves the assertion.
+
+In particular one may keep the left block of a stationary word and
+couple its right block to an independent stationary block at bounded
+$L^p$ cost in value. Conditionally on the left, only the initial
+weight of the right block changes. Thus for $X_n$ the stationary
+value of either function there is a coupling
+\begin{equation}\label{eq:independent}
+ X_{a+b}=X_a+X'_b+E_{a,b},\qquad X_a\ \text{independent of}\ X'_b,
+ \qquad \|E_{a,b}\|_p\le C_p .
+\end{equation}
+The prime denotes the length-$b$ law. No independence is needed
+between the error and the two variables.
+
+\paragraph{Mean, variance and normal limit.}
+Write $m_n=\mathbb E X_n$, $v_n=\operatorname{Var}X_n$.
+The bounded additive error gives $m_n=\mu n+O(1)$ by applying
+subadditivity to $m_n+C$ and superadditivity to $m_n-C$.
+From \eqref{eq:independent},
+$|\sqrt{v_{a+b}}-\sqrt{v_a+v_b}|\le C$.
+Taking maxima over lengths up to $2^j$ and splitting into halves gives
+$\max_{n\le2^j}\sqrt{v_n}\le\sqrt2\max_{n\le2^{j-1}}\sqrt{v_n}+C$,
+so $v_n=O(n)$. Thus $|v_{a+b}-v_a-v_b|\ll\sqrt{a+b}$.
+The limits $u_n=\lim_{j\to\infty}2^{-j}v_{2^j n}$ exist by summable
+successive differences and satisfy $|u_n-v_n|\ll\sqrt n$.
+They are additive by dividing the same estimate by $2^j$.
+Hence $v_n=\sigma^2n+O(\sqrt n)$.
+
+For centered variables $Y_n=X_n-m_n$ one has $\|Y_n\|_4\ll\sqrt n$.
+Indeed, for balanced $a+b=n$ the fourth moment of the independent
+sum is $\mathbb E Y_a^4+\mathbb E Y_b^4+6v_a v_b$.
+In the induction with bound $K\sqrt n$ for the fourth norm, the
+first two terms are at most $(5/9)K^4n^2$ for $n\ge2$.
+Take $K$ large to absorb the variance term and the bounded fourth
+norm of the centered error by Minkowski's inequality.
+
+If $\sigma^2>0$, split into $k=\lfloor n^{1/3}\rfloor$ nearly equal
+blocks. Iterating \eqref{eq:independent} couples the centered sum to
+one of independent centered block variables with $L^2$ error $O(k)$.
+One can generate each further split using the conditional coupling
+given the unsplit variable, with fresh randomness, preserving independence
+of the already separated blocks. The independent sum has variance
+$\sigma^2n+o(n)$ and sum of fourth moments $O(n^2/k)$.
+The Lyapunov central limit theorem and $k=o(\sqrt n)$ prove the
+normal limit. Boundary coupling transfers the mean, the variance
+estimate and the limit to uniform canonical words.
+
+\subsection{The drift is positive}
+Write $Q=q_{2h}$ and $Z_h=\sum_{j<Q}w_j$.
+Rational reflection $P_j(p_{2h}/Q)P_{Q-1-j}(p_{2h}/Q)=Q$ and
+\cite[Theorem 1, Proposition 3 and reflection before (17)]{ab} give
+\[
+ Q^{-1}\sum_{j<Q}\log P_j=\tfrac12\log Q+O(1),\qquad
+ \log Z_h=2h(K_1-\chi)+O(1),\quad \log Q=2h\chi+O(1).
+\]
+
+For completeness, $\theta>0$ follows from variance on the rational
+grid. Set $f_j=\log P_j(p_{2h}/Q)$ and take its cyclic first
+difference, which has entry $-\log Q$ at zero and the log sines
+elsewhere. At frequency $lp_{2h}\bmod Q$, $1\le l<Q$, its Fourier
+coefficient normalized by $Q$ has modulus at least $1/(2l)$.
+Indeed replace the log sine by $\log|1-z e^{2\pi i x}|$ for $0<z<1$
+and subtract the unnormalized grid sum $\log(1-z^Q)$ at index zero. The vector
+converges to the required difference. For $a_t=z^t/t$ the coefficient is
+\[
+ -\tfrac12\left[a_l+\sum_{s\ge1}
+ (a_{sQ+l}+a_{sQ-l}-2a_{sQ})\right]
+\]
+by the absolutely convergent series. Convexity gives the bound as
+$z\uparrow1$. For $l=q_i<Q$ the difference multiplier has modulus at
+most $2\pi/q_{i+1}$, so the corresponding coefficient of $f_j$ has
+modulus at least $1/(4\pi)$. There are $\gg h$ distinct frequencies.
+Parseval gives variance $\gg h$. By reflection the centered values
+are symmetric. Their mean exponential is at least one plus half
+their variance by the cosh inequality, whereas its logarithm is
+$2h\theta+O(1)$ by \cite[Theorem 1]{ab}. Thus $\theta>0$.
+
+Jensen and $\sum_{N<Q}W_N\le Z_h^2$ give $\mu_m\le4\theta$.
+For $Q/2\le N<Q$ put $b=q_{2h-2}\le Q/2$ and use
+\[
+ F(N)\ge\log Z_{h-1}-
+     \sum_{j<b}\frac{w_j}{Z_{h-1}}\log P_{N-j}.
+\]
+Averaging any one translated log product on this range changes
+its full mean by $O(\sqrt h)$ by the variance estimate for $g$ and
+Cauchy--Schwarz. The same holds for $F$ itself. Thus
+$\mu_m h\ge 2h\theta-O(\sqrt h)$ and $\mu_m\ge2\theta>0$.
+
+\subsection{Why variance cannot vanish}
+Prescribe a run $z$ of $b$ zero pairs in a stationary word $xzy$ of
+length $h$, leaving $a\ge1$ and $c\ge1$ pairs on its two sides.
+Conditionally the outside words have only one endpoint reweighted
+on each side by the Markov property. The weights are independent
+of $b$. Write $L=[x]$ and $n=[y]$. Apply the upper bound of
+Lemma~\ref{lem:cut} twice, first at $x|zy$ and then at $z|y$
+including the bounded integer shifts from the first cut. The low
+values in the second cut have form $u q_{2b}+v q_{2b-1}+i$ with
+bounded coefficients, since $[z]=0$. By Lemma~\ref{lem:zero} this gives
+\[
+ f(xzy)\le C+\log(1+b)
+  +\max_{u,v}F(L+u q_{2a}+v q_{2a-1})+\max_j F(n+j)
+\]
+over bounded index sets, ignoring negative arguments. The translation
+bound, bounded conditional densities and boundary coupling show that
+the conditional mean is at most
+$\mu_m(h-b)+\log(1+b)+C'$ uniformly in $a,b,c$. Fix $b$ large enough
+that this is at least one below the unconditional mean for all such
+placements. This choice uses positive drift.
+
+Let $S_h$ count these interior occurrences. The probability of each
+is a fixed $p_b>0$. Thus
+$\operatorname{Cov}(f,S_h)\le-(h-b-1)p_b$.
+Exponential convergence of the finite-state chain implies
+$\operatorname{Var}S_h=O_b(h)$ by summing covariances, treating
+overlapping occurrences trivially. Cauchy--Schwarz now gives
+$\operatorname{Var} f\gg_b h$. This proves $\sigma_m^2>0$.
+
+Finally $Q$ is odd. Remove $N=0$ under uniform sampling at a cost
+$O_{L^2}(h/\sqrt Q)$ by resampling that point and linear growth.
+Rounding a uniform index on $1,\ldots,Q-1$ up to even is uniform on
+the desired set, and changes $F$ by $O_{L^2}(1)$ by
+Lemma~\ref{lem:local} with $q=1$. The same bounded cost passes from
+$F$ to $\log B_N$ by the initial comparison. This completes the proof
+of Theorem~\ref{thm:pairedCLT}.
+
+\subsection{An explicit rate in distribution}
+\begin{corollary}\label{cor:rate}
+In Theorem~\ref{thm:pairedCLT} the Kolmogorov distance to the standard
+normal law is $O_{m,\varepsilon}(h^{-1/4+\varepsilon})$ for every
+$\varepsilon>0$.
+\end{corollary}
+\begin{proof}
+Apply \eqref{eq:independent} by balanced binary splitting down to
+$k=2^{\lfloor(\log_2 h)/2\rfloor}$ independent leaves. Use fresh
+conditional splitting randomness at each node. At depth $j$ the
+$2^j$ centered split errors are independent of one another since the
+parents at that depth are independent. They need not be independent
+of errors at other depths. Their sum has $L^{2p}$ norm
+$O_p(2^{j/2})$ for every positive integer $p$. In the expansion of
+the even moment each index must appear at least twice for a nonzero
+term, and all moments of fixed order are bounded. Summing over
+depths by Minkowski couples the centered variable and the independent
+leaf sum at cost $O_p(\sqrt k)$ in this norm.
+
+The variances of the leaves sum to $\sigma_m^2h+O(\sqrt{kh})$.
+Their third absolute centered moments sum to $O(h^{3/2}/\sqrt k)$
+by the fourth moment bound. The Berry--Esseen inequality for independent
+summands \cite{tyurin} gives error $O(k^{-1/2})$. Replacing the
+normalizing standard deviation by $\sigma_m\sqrt h$ costs
+$O(\sqrt{k/h})$ by the boundedness of $|x|\exp(-x^2/2)$.
+All endpoint transfers above, including parity, have bounded
+$L^{2p}$ cost for fixed $p$. The mean correction is bounded too.
+After normalization the coupling error exceeds
+$h^{-1/4+\varepsilon}$ with probability $O_p(h^{-2p\varepsilon})$ by
+Markov's inequality. Use the normal distribution function at the
+two endpoints of this interval and choose $2p\varepsilon>1/4$.
+\end{proof}
+
+\needspace{13\baselineskip}
+\paragraph{Finite diagnostics.}
+The program \texttt{temporal\_check.py} evaluates the convolution
+by a zero-padded Fourier transform and checks selected indices
+independently by direct summation. The 26 ranges for $m=1,2,3,4$
+contain 1,564,708 even indices counted across ranges.
+For the last range of each period the following are diagnostics
+for $F$, with centering and scaling fitted on that range.
+The last column is the root mean square error in
+\eqref{eq:lpdefect} at the middle cut on all words.
+\[
+\begin{array}{rrrrrr}
+ m&h&q_{2h}&\operatorname{Var}(F)/h&
+ \text{Fitted normal distance}&\text{Split error}\\\hline
+ 1&10&413403&0.01837&0.02386&0.31659\\
+ 2&8&1136689&0.01675&0.03499&0.32256\\
+ 3&6&211303&0.02692&0.02853&0.33163\\
+ 4&6&854569&0.04783&0.01799&0.34154
+\end{array}
+\]
+The empirical distances use fitted moments, not the asymptotic
+constants. These floating-point data are consistency checks. The
+normal limit and its rate rely on the proof.
+
+\subsection{Arbitrary cutoffs and fixed residue classes}
+\begin{corollary}\label{cor:cutoffs}
+Let $H$ tend through all positive integers. Take $N$ uniformly in
+$[0,H)$ in any fixed residue class modulo a fixed positive integer.
+Theorem~\ref{thm:pairedCLT} and Corollary~\ref{cor:rate} apply to
+$F(N)$ with $h$ replaced by $\log H/(2\chi)$. The same holds for
+$\log B_N$ on positive even indices below $H$.
+\end{corollary}
+\begin{proof}
+Take $q_{2h-2}\le H<q_{2h}$. The uniform measure below $H$ has
+bounded density relative to the full uniform measure below $q_{2h}$.
+Canonical words are ordered by their digits read from high to low,
+because all lower digits together have value smaller than the next
+denominator. Partition the words below $H$ by the highest pair
+differing from the canonical expansion of $H$ and by the value
+of that pair. The more significant pairs agree with $H$.
+
+In each resulting event $E$ the last $l$ pairs in low-to-high order
+are fixed and the remaining $h-l$ pairs are uniform canonical words
+subject only to a boundary condition on the last free digit.
+There are boundedly many events for each $l$, of probability
+$O(q_{2h-2l}/H)=O(\lambda^{-l})$. Conditionally couple the free part
+to a stationary word of that length by the endpoint argument and
+extend it by the stationary transition for $l$ further pairs. The
+reference word so obtained has the same stationary law at length
+$h$ for each event. The cost for its last $l$ pairs, including the
+split error, is $O_p(1+l)$ in $L^p$, and the fixed pairs contribute
+$O(l)$. For the original word, the defect of the split at this
+position has bounded unconditional $2p$-th moment by bounded density.
+Its $p$-th moment integrated over $E$ is thus $O_p(\Pr(E)^{1/2})$.
+Summing these geometric bounds yields an $O_{L^p}(1)$ coupling
+for the full interval, including events with no free digits.
+
+For a residue class partition the interval into successive blocks of
+the modulus length. On complete blocks move the index to the unique
+chosen residue. Lemma~\ref{lem:local} with unit steps bounds the
+$L^p$ cost. The last incomplete block has mass $O(1/H)$, and the
+target distribution differs from the uniform distribution on the
+selected complete-block representatives by total variation $O(1/H)$.
+Linear growth in $h$ makes this adjustment harmless in every fixed
+moment. The same applies to deleting index zero. Finally
+$h=\log H/(2\chi)+O(1)$, so the centering and scaling changes fit
+all the stated error bounds.
+\end{proof}

@@ -1,0 +1,44 @@
+cff-version: "1.2.0"
+message: "Please cite this preprint when using the paper, code or data."
+type: "software"
+title: "A temporal central limit theorem for paired reciprocal Sudler products — reproducibility materials"
+authors:
+  - given-names: "Gabriel Magalhães Nunes"
+    family-names: "Guimarães"
+    orcid: "https://orcid.org/0000-0001-6289-2233"
+version: "1.0.0"
+date-released: 2026-12-29
+license: "CC-BY-4.0"
+repository-code: "https://github.com/gabrielguimaraessani/paired-sudler-clt"
+url: "https://github.com/gabrielguimaraessani/paired-sudler-clt"
+abstract: "Let P_j be the Sudler product for alpha = [0; (m,2) repeated] with fixed m >= 1. For N chosen uniformly below an even-index convergent denominator q_(2h), we study the logarithm of the convolution of the reciprocal products. We obtain linear mean and variance with positive slopes and a normal limit with Kolmogorov error O_(m,epsilon)(h^(-1/4+epsilon)). The proof controls the error introduced by cutting a digit word, uniformly in the cut location in every fixed moment. Long runs of zero digits yield a linear lower bound on the variance. The same constants apply to the top-harmonic recovery gain from a real noise box when N is restricted to positive even values."
+keywords:
+  - "Sudler products"
+  - "central limit theorem"
+  - "continued fractions"
+  - "Diophantine approximation"
+  - "harmonic recovery"
+  - "quadratic irrationals"
+preferred-citation:
+  type: "unpublished"
+  title: "A temporal central limit theorem for paired reciprocal Sudler products"
+  year: 2026
+  authors:
+    - given-names: "Gabriel Magalhães Nunes"
+      family-names: "Guimarães"
+      orcid: "https://orcid.org/0000-0001-6289-2233"
+  version: "1.0.0"
+  license: "CC-BY-4.0"
+  url: "https://github.com/gabrielguimaraessani/paired-sudler-clt/tree/v1.0.0"
+  notes: "Mathematics preprint, version 1.0.0, 2026-12-29. License CC-BY-4.0."
+references:
+  - type: "unpublished"
+    title: "Arithmetic Sampling and Noise Amplification along Quadratic Irrational Orbits"
+    authors:
+      - given-names: "Gabriel Magalhães Nunes"
+        family-names: "Guimarães"
+        orcid: "https://orcid.org/0000-0001-6289-2233"
+    year: 2026
+    version: "1.0.0"
+    doi: "10.5281/zenodo.25765169"
+    url: "https://doi.org/10.5281/zenodo.25765169"
